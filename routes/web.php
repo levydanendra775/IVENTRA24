@@ -45,15 +45,17 @@ Route::middleware(['auth'])->group(function () {
     });
     Route::get('/bahan/{material}', [MaterialController::class, 'show'])->name('materials.show');
 
-    // Pemakaian Bahan Baku (FEFO) - Barista, Admin, Owner dapat mencatat; Purchasing melihat
-    Route::get('/pemakaian', [MaterialUsageController::class, 'index'])->name('usages.index');
-    Route::get('/pemakaian/fefo-preview/{material}', [MaterialUsageController::class, 'fefoPreview'])->name('usages.fefo-preview');
-    Route::post('/pemakaian', [MaterialUsageController::class, 'store'])
-        ->middleware('role:owner,admin,barista')
-        ->name('usages.store');
+    // Pemakaian Bahan Baku (FEFO) - Hanya Barista, Admin, Owner (DPPL: Purchasing tidak ada akses)
+    Route::middleware('role:owner,admin,barista')->group(function () {
+        Route::get('/pemakaian', [MaterialUsageController::class, 'index'])->name('usages.index');
+        Route::get('/pemakaian/fefo-preview/{material}', [MaterialUsageController::class, 'fefoPreview'])->name('usages.fefo-preview');
+        Route::post('/pemakaian', [MaterialUsageController::class, 'store'])->name('usages.store');
+    });
 
-    // Barang Masuk per Batch
-    Route::get('/barang-masuk', [StockBatchController::class, 'index'])->name('batches.index');
+    // Barang Masuk per Batch - Owner, Admin, Purchasing (lihat ketersediaan); Barista tidak ada akses per DPPL
+    Route::get('/barang-masuk', [StockBatchController::class, 'index'])
+        ->middleware('role:owner,admin,purchasing')
+        ->name('batches.index');
     Route::post('/barang-masuk', [StockBatchController::class, 'store'])
         ->middleware('role:owner,admin')
         ->name('batches.store');

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'INVENTRA') - A24 Warkop</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -55,13 +57,17 @@
                 Master Bahan & ROP
             </a>
 
-            <a href="{{ route('batches.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('batches.*') ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                Barang Masuk (Batch)
-            </a>
+            @if($authUser->hasRole('owner', 'admin', 'purchasing'))
+                <a href="{{ route('batches.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('batches.*') ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                    Barang Masuk (Batch)
+                </a>
+            @endif
 
-            <a href="{{ route('usages.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('usages.*') ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                Pemakaian Bahan (FEFO)
-            </a>
+            @if($authUser->hasRole('owner', 'admin', 'barista'))
+                <a href="{{ route('usages.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('usages.*') ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                    Pemakaian Bahan (FEFO)
+                </a>
+            @endif
 
             @if($authUser->hasRole('owner', 'admin'))
                 <a href="{{ route('opnames.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('opnames.*') ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">

@@ -129,7 +129,9 @@
                     <h2 class="text-sm font-bold text-slate-900">Prioritas Pengambilan Bahan (FEFO)</h2>
                     <p class="text-xs text-slate-500">Batch dengan tanggal kedaluwarsa terdekat wajib dipakai lebih dulu</p>
                 </div>
-                <a href="{{ route('usages.index') }}" class="text-xs font-semibold text-amber-600 hover:underline">Semua →</a>
+                @if($user->hasRole('owner', 'admin', 'barista'))
+                    <a href="{{ route('usages.index') }}" class="text-xs font-semibold text-amber-600 hover:underline">Semua →</a>
+                @endif
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">

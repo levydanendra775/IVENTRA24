@@ -102,21 +102,27 @@ class InventraSystemTest extends TestCase
         $purchasing = User::where('role', 'purchasing')->firstOrFail();
         $barista = User::where('role', 'barista')->firstOrFail();
 
-        // Barista: boleh dashboard, bahan, pemakaian, notifikasi; dilarang pengguna, pengaturan, stok opname, pembelian
+        // Barista: boleh dashboard, bahan, pemakaian, notifikasi; dilarang barang masuk, pengguna, pengaturan, stok opname, pembelian, laporan
         $this->actingAs($barista)->get('/dashboard')->assertOk();
         $this->actingAs($barista)->get('/bahan')->assertOk();
         $this->actingAs($barista)->get('/pemakaian')->assertOk();
         $this->actingAs($barista)->get('/notifikasi')->assertOk();
+        $this->actingAs($barista)->get('/barang-masuk')->assertForbidden();
+        $this->actingAs($barista)->get('/supplier')->assertForbidden();
+        $this->actingAs($barista)->get('/laporan')->assertForbidden();
         $this->actingAs($barista)->get('/pengguna')->assertForbidden();
         $this->actingAs($barista)->get('/pengaturan')->assertForbidden();
         $this->actingAs($barista)->get('/stok-opname')->assertForbidden();
         $this->actingAs($barista)->get('/pembelian')->assertForbidden();
 
-        // Purchasing: boleh pembelian, supplier, katalog, laporan; dilarang pengguna, pengaturan, stok opname
+        // Purchasing: boleh pembelian, supplier, katalog, barang masuk (lihat ketersediaan), laporan; dilarang pemakaian, pengguna, pengaturan, stok opname
         $this->actingAs($purchasing)->get('/pembelian')->assertOk();
         $this->actingAs($purchasing)->get('/supplier')->assertOk();
         $this->actingAs($purchasing)->get('/katalog-supplier')->assertOk();
+        $this->actingAs($purchasing)->get('/barang-masuk')->assertOk();
         $this->actingAs($purchasing)->get('/laporan')->assertOk();
+        $this->actingAs($purchasing)->get('/pemakaian')->assertForbidden();
+        $this->actingAs($purchasing)->get('/stok-opname')->assertForbidden();
         $this->actingAs($purchasing)->get('/pengguna')->assertForbidden();
         $this->actingAs($purchasing)->get('/pengaturan')->assertForbidden();
 
