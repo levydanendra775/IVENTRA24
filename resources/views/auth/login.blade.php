@@ -35,9 +35,23 @@
 
                 <div>
                     <label for="password" class="block text-sm font-semibold text-slate-700 mb-1">Kata Sandi</label>
-                    <input type="password" name="password" id="password" required
-                           placeholder="Masukkan kata sandi"
-                           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none">
+                    <div class="relative">
+                        <input type="password" name="password" id="password" required
+                               placeholder="Masukkan kata sandi"
+                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-12 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none">
+                        <button type="button" id="password-toggle" onclick="togglePasswordVisibility()"
+                                aria-label="Lihat kata sandi" aria-pressed="false"
+                                class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-slate-500 hover:text-slate-800 focus:outline-none focus:text-slate-800">
+                            <svg data-eye-icon class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.25 12s3.5-6.25 9.75-6.25S21.75 12 21.75 12s-3.5 6.25-9.75 6.25S2.25 12 2.25 12Z"/>
+                                <circle cx="12" cy="12" r="2.75"/>
+                            </svg>
+                            <svg data-eye-off-icon class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m3 3 18 18M10.58 10.59a2 2 0 0 0 2.83 2.83"/>
+                                <path d="M9.88 5.09A10.7 10.7 0 0 1 12 4.88c6.25 0 9.75 7.12 9.75 7.12a17.6 17.6 0 0 1-3.1 3.97M6.61 6.61C3.85 8.43 2.25 12 2.25 12s3.5 7.12 9.75 7.12a10.7 10.7 0 0 0 3.18-.48"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="flex items-center justify-between text-xs">
@@ -52,7 +66,7 @@
                 </button>
             </form>
 
-            <div class="mt-6 pt-5 border-t border-slate-200">
+            <div class="hidden mt-6 pt-5 border-t border-slate-200">
                 <p class="text-xs font-semibold text-slate-500 mb-2.5">Akun Uji Coba Multi-Role (Kata sandi: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">password123</code>):</p>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <button type="button" onclick="fillCreds('owner@a24warkop.id')" class="px-2.5 py-2 rounded-lg border border-slate-200 hover:border-amber-400 hover:bg-amber-50 text-left transition">
@@ -78,6 +92,18 @@
 </div>
 
 <script>
+    function togglePasswordVisibility() {
+        const password = document.getElementById('password');
+        const toggle = document.getElementById('password-toggle');
+        const isHidden = password.type === 'password';
+
+        password.type = isHidden ? 'text' : 'password';
+        toggle.querySelector('[data-eye-icon]').classList.toggle('hidden', isHidden);
+        toggle.querySelector('[data-eye-off-icon]').classList.toggle('hidden', !isHidden);
+        toggle.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Lihat kata sandi');
+        toggle.setAttribute('aria-pressed', String(isHidden));
+    }
+
     function fillCreds(email) {
         document.getElementById('email').value = email;
         document.getElementById('password').value = 'password123';
